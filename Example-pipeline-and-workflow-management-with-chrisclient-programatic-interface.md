@@ -89,10 +89,23 @@ dircopy_inst = cl.create_plugin_instance(dircopy_id, {'dir': 'cube/uploads/SAG-a
 #### Attach `DICOM anonymization` workflow to previous `pl-dircopy` plugin instance:
 
 ```python
+previous_inst_id = dircopy_inst['id']
 pipeline_id = dicom_anon_pipeline['id']
 # attempt to fetch all parameters in a single request by setting a very high limit
 response = cl.get_pipeline_default_parameters(pipeline_id, {'limit': 1000})
 nodes = cl.compute_workflow_nodes_info(response['data'])
-previous_inst_id = dircopy_inst['id']
 dicom_anon_workflow = cl.create_workflow(pipeline_id, {'previous_plugin_inst_id': previous_inst_id, 'nodes_info': json.dumps(nodes)})
+```
+
+#### Attach `FreeSurfer with Report and Overlays` workflow to `pl-pfdicom_tagsub` plugin instance from previous workflow:
+
+```python
+created_plg_inst_id_list = dicom_anon_workflow['created_plugin_inst_ids'].split(',')
+hits = cl.get_plugin_instances({'root_id': created_plg_inst_id_list[0], 'plugin_name': 'pl-pfdicom_tagsub'})
+previous_inst_id = hits['data'][0]['id']
+pipeline_id = fs_report_overlay_pipeline['id']
+# attempt to fetch all parameters in a single request by setting a very high limit
+response = cl.get_pipeline_default_parameters(pipeline_id, {'limit': 1000})
+nodes = cl.compute_workflow_nodes_info(response['data'])
+fs_report_overlay_workflow = cl.create_workflow(pipeline_id, {'previous_plugin_inst_id': previous_inst_id, 'nodes_info': json.dumps(nodes)})
 ```
