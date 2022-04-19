@@ -93,6 +93,6 @@ pipeline_id = dicom_anon_pipeline['id']
 # attempt to fetch all parameters in a single request by setting a very high limit
 response = cl.get_pipeline_default_parameters(pipeline_id, {'limit': 1000})
 nodes = cl.compute_workflow_nodes_info(response['data'])
-previous_plugin_inst_id = dircopy_inst['id']
-dicom_anon_workflow = cl.create_workflow(pipeline_id, {'previous_plugin_inst_id': 1, 'nodes_info': json.dumps(nodes)})
+previous_inst_id = dircopy_inst['id']
+dicom_anon_workflow = cl.create_workflow(pipeline_id, {'previous_plugin_inst_id': previous_inst_id, 'nodes_info': json.dumps(nodes)})
 ```
