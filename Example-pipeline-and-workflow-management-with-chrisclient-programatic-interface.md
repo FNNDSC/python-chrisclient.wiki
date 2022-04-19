@@ -1,12 +1,12 @@
-# `chrisclient` Python programmatic interface example.
+## `chrisclient` Python programmatic interface example
 
 This example illustrates the use of the client's file uploads, plugin instances, pipelines and workflows APIs.
 
 
-## Preconditions
+### Preconditions
 
 
-### Clone some necessary repos in your work directory
+#### Clone some necessary repos in your work directory
 
 ```bash
 mkdir ~/pipelines_worflows_example
@@ -16,7 +16,7 @@ git clone https://github.com/FNNDSC/SAG-anon.git
 git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git
 ```
 
-### Instantiate a CUBE instance and upload plugins:
+#### Instantiate a CUBE instance and upload plugins:
 
 ```bash
 cd ChRIS_ultron_backEnd
@@ -25,17 +25,17 @@ cd ChRIS_ultron_backEnd
 cd ..
 ```
 
-### Create a new Python virtual environment and install the ChRIS client 
+#### Create a new Python3 virtual environment and install the ChRIS client 
 ```bash
 mkvirtualenv test
 pip install -U python-chrisclient
 ```
 
 
-## Python programmatic interface example
+### Python programmatic interface example
 
 
-### Load `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines' data
+#### Load `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines' data
 
 ```python
 import json
@@ -51,7 +51,7 @@ with open('CHRIS_docs/pipelines/source/freesurfer_overlaysAndReport.json') as f:
     fs_report_overlay_data['plugin_tree'] = json.dumps(fs_report_overlay_data['plugin_tree'])
 ```
 
-### Instantiate the client:
+#### Instantiate the client:
 
 ```python
 from chrisclient import client
@@ -59,7 +59,7 @@ from chrisclient import client
 cl = client.Client('http://localhost:8000/api/v1/', 'cube', 'cube1234')
 ```
 
-### Create `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines:
+#### Create `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines:
 
 ```python
 dicom_anon_pipeline = cl.create_pipeline(dicom_anon_data)
