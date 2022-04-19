@@ -1,6 +1,6 @@
-# `chrisclient` Python3 programmatic interface example.
+# `chrisclient` Python programmatic interface example.
 
-This example illustrates the use of file uploads, plugin instances, pipelines and workflows APIs.
+This example illustrates the use of the client's file uploads, plugin instances, pipelines and workflows APIs.
 
 
 ## Preconditions
@@ -32,7 +32,10 @@ pip install -U python-chrisclient
 ```
 
 
-## Load `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines' data
+## Python programmatic interface example
+
+
+### Load `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines' data
 
 ```python
 import json
@@ -48,7 +51,7 @@ with open('CHRIS_docs/pipelines/source/freesurfer_overlaysAndReport.json') as f:
     fs_report_overlay_data['plugin_tree'] = json.dumps(fs_report_overlay_data['plugin_tree'])
 ```
 
-## Instantiate the client:
+### Instantiate the client:
 
 ```python
 from chrisclient import client
@@ -56,7 +59,7 @@ from chrisclient import client
 cl = client.Client('http://localhost:8000/api/v1/', 'cube', 'cube1234')
 ```
 
-## Create `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines:
+### Create `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines:
 
 ```python
 dicom_anon_pipeline = cl.create_pipeline(dicom_anon_data)
