@@ -16,12 +16,17 @@ git clone https://github.com/FNNDSC/SAG-anon.git
 git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git
 ```
 
-#### Instantiate a CUBE instance and upload plugins:
+#### Instantiate a CUBE instance:
 
 ```bash
 cd ChRIS_ultron_backEnd
 ./unmake.sh; sudo rm -fr CHRIS_REMOTE_FS; rm -fr CHRIS_REMOTE_FS; ./make.sh -U -I -i 
-./postscript.sh 
+```
+
+#### Upload plugins required by `DICOM anonymization` and `FreeSurfer with Report and Overlays` pipelines:
+
+```bash
+./postscript.sh # make sure you modify this script to include the required plugin names and versions 
 cd ..
 ```
 
