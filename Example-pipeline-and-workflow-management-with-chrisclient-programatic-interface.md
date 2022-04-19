@@ -65,3 +65,34 @@ cl = client.Client('http://localhost:8000/api/v1/', 'cube', 'cube1234')
 dicom_anon_pipeline = cl.create_pipeline(dicom_anon_data)
 fs_report_overlay_pipeline = cl.create_pipeline(fs_report_overlay_data)
 ```
+
+#### Upload DICOM files to CUBE:
+
+```python
+import os 
+
+for (dirpath, dirnames, filenames) in os.walk('SAG-anon'):
+    dicom_files = [os.path.join(dirpath, f) for f in filenames if f.endswith('.dcm')]
+    break
+for f in dicom_files:
+    cl.upload_file(os.path.join('cube/uploads', f), f)
+```
+
+#### Create a feed with previously uploaded DICOM files using `pl-dircopy` `fs` plugin:
+
+```python
+hits = cl.get_plugins({'name': 'pl-dircopy'})
+dircopy_id = hits['data'][0]['id'] 
+dircopy_inst = cl.create_plugin_instance(dircopy_id, {'dir': 'cube/uploads/SAG-anon/'})
+```
+
+#### Attach `DICOM anonymization` workflow to previous `pl-dircopy` plugin instance:
+
+```python
+pipeline_id = dicom_anon_pipeline['id']
+# attempt to fetch all parameters in a single request by setting a very high limit
+response = cl.get_pipeline_default_parameters(pipeline_id, {'limit': 1000})
+nodes = cl.compute_workflow_nodes_info(response['data'])
+previous_plugin_inst_id = dircopy_inst['id']
+dicom_anon_workflow = cl.create_workflow(pipeline_id, {'previous_plugin_inst_id': 1, 'nodes_info': json.dumps(nodes)})
+```
