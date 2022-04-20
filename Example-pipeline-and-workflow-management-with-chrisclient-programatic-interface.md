@@ -1,6 +1,6 @@
 ## `chrisclient` Python programmatic interface example
 
-This example illustrates the use of the client's file uploads, plugin instances, pipelines and workflows APIs.
+This example illustrates the use of the client's file uploads, plugins, plugin instances, pipelines and workflows APIs.
 
 
 ### Preconditions
