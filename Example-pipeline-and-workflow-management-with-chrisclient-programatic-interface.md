@@ -131,7 +131,7 @@ nodes = cl.compute_workflow_nodes_info(response['data'])
 
 The returned `nodes` data structure is a list of dictionaries. Each dictionary represents the data for a workflow node containing a `piping_id`, `compute_resource_name`, `title` and a list of dictionaries called `plugin_parameter_defaults`. Each dictionary in this list in turn has `name` and `default` keys. By default the `plugin_parameter_defaults` list is only included when the node has some parameters without a default value in the corresponding pipeline. 
 
-The `nodes` list can be modified to specify a different compute environment, plugin instance title and default parameters for each node in the workflow:
+The `nodes` list can then be modified to specify a different compute environment, plugin instance title and default parameters for each node in the workflow:
 
 ```python
 [{'piping_id': 6, 'previous_piping_id': None, 'compute_resource_name': 'host', 'title': ''}, {'piping_id': 7, 'previous_piping_id': 6, 'compute_resource_name': 'host', 'title': ''}, {'piping_id': 8, 'previous_piping_id': 6, 'compute_resource_name': 'host', 'title': ''}, {'piping_id': 9, 'previous_piping_id': 8, 'compute_resource_name': 'host', 'title': ''}]
