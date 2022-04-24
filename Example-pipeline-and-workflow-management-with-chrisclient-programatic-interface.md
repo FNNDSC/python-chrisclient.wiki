@@ -153,7 +153,7 @@ The returned dictionary contains the `id` of the created workflow and other meta
 
 #### Attach `FreeSurfer with Report and Overlays` workflow to `pl-pfdicom_tagsub` plugin instance from previous workflow:
 
-##### First search for the plugin instance corresponding to the `pl-pfdicom_tagsub` plugin in the previously created tree of plugin instances with a root plugin instance `id` given by `created_plg_inst_id_list[0]`
+##### First search for the plugin instance corresponding to the `pl-pfdicom_tagsub` plugin in the previously created tree of plugin instances with a root plugin instance `id` given by `created_plg_inst_id_list[0]`:
 
 ```python
 created_plg_inst_id_list = dicom_anon_workflow['created_plugin_inst_ids'].split(',')
