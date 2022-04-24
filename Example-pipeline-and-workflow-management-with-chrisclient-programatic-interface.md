@@ -71,7 +71,7 @@ dicom_anon_pipeline = cl.create_pipeline(dicom_anon_data)
 fs_report_overlay_pipeline = cl.create_pipeline(fs_report_overlay_data)
 ```
 
-The returned pipeline dictionaries contain their pipeline `id` and metadata. For instance `dicom_anon_pipeline` dictionary:
+The returned pipeline dictionaries contain the `id` of the created pipelines and other metadata. For instance `dicom_anon_pipeline` dictionary:
 
 ```python
 {'id': 3, 'name': 'DICOM anonymization', 'locked': False, 'authors': 'Rudolph Pienaar<rudolph.pienaar@childrens.harvard.edu', 'category': 'Medical Imaging', 'description': 'Anonymize an input directory of DICOM files -- also create two branches side branches of extracted DICOM tag info.', 'owner_username': 'cube', 'creation_date': '2022-04-24T18:05:06.867808-04:00', 'modification_date': '2022-04-24T18:05:06.867834-04:00'}
@@ -90,10 +90,23 @@ for f in dicom_files:
     cl.upload_file(os.path.join('cube/uploads', f), f)
 ```
 
-#### Create a feed with previously uploaded DICOM files using `pl-dircopy` `fs` plugin:
+
+#### Search for a plugin with name `pl-dircopy` which is an `fs` plugin:
 
 ```python
 hits = cl.get_plugins({'name': 'pl-dircopy'})
+```
+
+The returned dictionary contains a `data` key whose value is a list of dictionaries. Each dictionary contains the `id` and other metadata for each plugin that matched the search criteria:
+
+```python
+{'data': [{'id': 1, 'creation_date': '2022-04-24T17:59:56.873757-04:00', 'name': 'pl-dircopy', 'version': '2.1.1', 'dock_image': 'fnndsc/pl-dircopy', 'public_repo': 'https://github.com/FNNDSC', 'icon': '', 'type': 'fs', 'stars': 0, 'authors': 'FNNDSC <dev@babyMRI.org>', 'title': 'A ChRIS fs app to copy obj storage directories', 'category': 'utility', 'description': 'A plugin fs app to copy one or more obj storage directories', 'documentation': 'http://wiki', 'license': 'MIT', 'execshell': '/usr/local/bin/python', 'selfpath': '/usr/local/bin', 'selfexec': 'dircopy', 'min_number_of_workers': 1, 'max_number_of_workers': 1, 'min_cpu_limit': 1000, 'max_cpu_limit': 2147483647, 'min_memory_limit': 200, 'max_memory_limit': 2147483647, 'min_gpu_limit': 0, 'max_gpu_limit': 0}], 'hasNextPage': False, 'hasPreviousPage': False, 'total': 1}
+```
+
+
+#### Create a feed with previously uploaded DICOM files and using `pl-dircopy` plugin:
+
+```python
 dircopy_id = hits['data'][0]['id'] 
 dircopy_inst = cl.create_plugin_instance(dircopy_id, {'dir': 'cube/uploads/SAG-anon/'})
 ```
