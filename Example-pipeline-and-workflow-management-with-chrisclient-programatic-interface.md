@@ -71,6 +71,13 @@ dicom_anon_pipeline = cl.create_pipeline(dicom_anon_data)
 fs_report_overlay_pipeline = cl.create_pipeline(fs_report_overlay_data)
 ```
 
+The returned pipeline dictionaries contain their pipeline `id` and metadata. For instance `dicom_anon_pipeline` dictionary:
+
+```python
+{'id': 3, 'name': 'DICOM anonymization', 'locked': False, 'authors': 'Rudolph Pienaar<rudolph.pienaar@childrens.harvard.edu', 'category': 'Medical Imaging', 'description': 'Anonymize an input directory of DICOM files -- also create two branches side branches of extracted DICOM tag info.', 'owner_username': 'cube', 'creation_date': '2022-04-24T18:05:06.867808-04:00', 'modification_date': '2022-04-24T18:05:06.867834-04:00'}
+```
+
+
 #### Upload DICOM files to CUBE:
 
 ```python
