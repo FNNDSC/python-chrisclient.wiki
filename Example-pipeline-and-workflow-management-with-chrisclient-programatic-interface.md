@@ -46,7 +46,7 @@ pip install -U python-chrisclient
 import json
 
 dicom_anon_data = None
-with open('CHRIS_docs/pipelines/source/DICOM_anonymization.json') as f:
+with open('CHRIS_docs/pipelines/source/DICOM_anonymization_simple.json') as f:
     dicom_anon_data = json.load(f)
     dicom_anon_data['plugin_tree'] = json.dumps(dicom_anon_data['plugin_tree'])
 
