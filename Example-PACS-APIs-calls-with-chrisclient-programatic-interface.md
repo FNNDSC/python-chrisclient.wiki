@@ -75,7 +75,6 @@ pacs_query = cl.get_pacs_query_by_id(pacs_query_id)
 #### Decode the PACS query's `result` attribute if its `status` is `succeeded`:
 
 ```python
-pacs_query = cl.get_pacs_query_by_id(pacs_query_id)
 pacs_query_result = utils.b64zipstr2json(pacs_query['result'])
 ```
 
