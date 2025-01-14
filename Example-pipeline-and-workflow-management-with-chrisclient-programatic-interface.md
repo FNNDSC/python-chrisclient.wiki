@@ -20,7 +20,7 @@ git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git
 
 ```bash
 cd ChRIS_ultron_backEnd
-./unmake.sh; sudo rm -fr CHRIS_REMOTE_FS; rm -fr CHRIS_REMOTE_FS; ./make.sh -U -I -i 
+just
 ```
 
 #### Upload plugins required by [DICOM anonymization](https://github.com/FNNDSC/CHRIS_docs/blob/master/pipelines/source/DICOM_anonymization.json) and [FreeSurfer with Report and Overlays](https://github.com/FNNDSC/CHRIS_docs/blob/master/pipelines/source/freesurfer_overlaysAndReport.json) pipelines:
