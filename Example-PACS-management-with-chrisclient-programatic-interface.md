@@ -1,6 +1,6 @@
 ## `chrisclient` Python programmatic interface example
 
-This example illustrates the use of the client's file uploads, plugins, plugin instances, pipelines and workflows APIs.
+This example illustrates the use of the client's PACS APIs.
 
 
 ### Preconditions
@@ -9,9 +9,8 @@ This example illustrates the use of the client's file uploads, plugins, plugin i
 #### Clone some necessary repos in your work directory
 
 ```bash
-mkdir ~/pipelines_worflows_example
-cd ~/pipelines_worflows_example
-git clone https://github.com/FNNDSC/CHRIS_docs.git
+mkdir ~/pacs_example
+cd ~/pacs_example
 git clone https://github.com/FNNDSC/SAG-anon.git
 git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git
 ```
@@ -20,5 +19,21 @@ git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git
 
 ```bash
 cd ChRIS_ultron_backEnd
-./unmake.sh; sudo rm -fr CHRIS_REMOTE_FS; rm -fr CHRIS_REMOTE_FS; ./make.sh -U -I -i 
+just
+```
+
+#### Create a new Python3 virtual environment and install the ChRIS client 
+```bash
+mkvirtualenv test
+pip install -U python-chrisclient
+```
+
+### Python programmatic interface example for the PACS APIs
+
+#### Instantiate the client:
+
+```python
+from chrisclient import client
+
+cl = client.Client('http://localhost:8000/api/v1/', 'cube', 'cube1234')
 ```
